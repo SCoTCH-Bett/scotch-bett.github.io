@@ -306,9 +306,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
       </div>
       <div class="contact">
         <p class="eyebrow">Get in touch</p>
-        <p class="mail">SCoTCH@8200.org.il</p>
-        <div class="row"><button class="btn btn-y copy-btn" type="button" id="copy-home">Copy email</button></div>
-        <p class="copy-msg" aria-live="polite"></p>
+        <p class="mail">scotch@8200.org.il</p>
+        <div class="row"><a class="btn btn-y" href="mailto:scotch@8200.org.il?subject=Bringing%20SCoTCH%20technologies%20to%20my%20school&amp;body=Hi%20SCoTCH%20team%2C%0A%0AI%27d%20love%20to%20hear%20more%20about%20how%20I%20can%20bring%20your%20technologies%20to%20the%20school%20where%20I%20teach.%0A%0AName%3A%0ASchool%3A%0ACountry%3A%0AThe%20technologies%20I%27m%20interested%20in%3A%0A%0AThanks%2C">Email us</a></div>
         <small>Or find the SCoTCH team at Bett.</small>
       </div>
     </div>
@@ -320,7 +319,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 <footer>
   <div class="wrap">
     <span>SCoTCH · Social Cohesion Tech Challenge</span>
-    <span>SCoTCH@8200.org.il</span>
+    <span>scotch@8200.org.il</span>
   </div>
 </footer>
 
@@ -425,14 +424,13 @@ function renderVenture(v){
      '<div><h2>Skills it builds, and how</h2><ul class="fw-list">'+v.skills.map(function(k){var s=skill(k.k);return '<li><div class="fw-top"><b>'+esc(s.s)+'</b><span>'+esc(s.f)+'</span></div><p>'+esc(k.why)+'</p></li>'}).join('')+'</ul></div>'+
    '</div><aside class="d-side">'+
      '<div class="side-box"><span class="k">Founding team</span><ul class="team-list">'+v.team.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>'+
-     '<div class="side-box"><span class="k">Interested for your school?</span><p>Talk to us and we’ll connect you with the team.</p><p class="mail" style="font-family:var(--display);font-weight:700;color:var(--ink);word-break:break-all;user-select:all">SCoTCH@8200.org.il</p>'+
-       '<div class="d-actions"><button class="btn btn-y copy-btn" type="button" id="copy-'+v.id+'">Copy email</button>'+
+     '<div class="side-box"><span class="k">Interested for your school?</span><p>Talk to us and we’ll connect you with the team.</p><p class="mail" style="font-family:var(--display);font-weight:700;color:var(--ink);word-break:break-all;user-select:all">scotch@8200.org.il</p>'+
+       '<div class="d-actions"><a class="btn btn-y" href="'+mailFor(v)+'">Email us</a>'+
        (v.site?'<a class="btn btn-o" href="'+v.site+'" target="_blank" rel="noopener">Visit '+esc(v.name)+' website ↗</a>':'')+'</div>'+
-       '<p class="copy-msg" aria-live="polite"></p></div>'+
+       '</div>'+
    '</aside></div>'+
    '<nav class="pager" aria-label="Other technologies"><a href="#'+prev.id+'"><small>← Previous</small><b>'+esc(prev.name)+'</b></a><a class="next" href="#'+next.id+'"><small>Next →</small><b>'+esc(next.name)+'</b></a></nav>'+
   '</div></div>';
-  bindCopy(detail);
 }
 
 function route(){
@@ -451,17 +449,12 @@ function route(){
 }
 window.addEventListener('hashchange',route);
 
-/* copy email */
-function bindCopy(root){
-  root.querySelectorAll('.copy-btn').forEach(function(cb){
-    cb.addEventListener('click',function(){
-      var box=cb.closest('.contact,.side-box'),mail=box.querySelector('.mail'),msg=box.querySelector('.copy-msg');
-      function fallback(){var r=document.createRange();r.selectNodeContents(mail);var s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent='Selected. Press Ctrl/⌘+C to copy.';}
-      try{navigator.clipboard.writeText(mail.textContent.trim()).then(function(){msg.textContent='Email copied.'},fallback)}catch(e){fallback()}
-    });
-  });
+/* email links */
+function mailFor(v){
+  var subject='Bringing '+v.name+' to my school';
+  var body='Hi SCoTCH team,\n\nI\u2019d love to hear more about how I can bring '+v.name+' to the school where I teach.\n\nName:\nSchool:\nCountry:\n\nThanks,';
+  return 'mailto:scotch@8200.org.il?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 }
-bindCopy(home);
 route();
 </script>
 
