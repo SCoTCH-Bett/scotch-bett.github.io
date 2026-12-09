@@ -312,8 +312,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
       <div class="contact">
         <p class="eyebrow">Get in touch</p>
         <p class="mail">scotch@8200.org.il</p>
-        <div class="row"><a class="btn btn-y" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=scotch%408200.org.il&amp;su=Bringing%20SCoTCH%20technologies%20to%20my%20school&amp;body=Hi%20SCoTCH%20team%2C%0A%0AI%27d%20love%20to%20hear%20more%20about%20how%20I%20can%20bring%20your%20technologies%20to%20the%20school%20where%20I%20teach.%0A%0AName%3A%0ASchool%3A%0ACountry%3A%0AThe%20technologies%20I%27m%20interested%20in%3A%0A%0AThanks%2C" target="_blank" rel="noopener">Email us via Gmail</a></div>
-        <a class="alt-mail" href="mailto:scotch@8200.org.il?subject=Bringing%20SCoTCH%20technologies%20to%20my%20school&amp;body=Hi%20SCoTCH%20team%2C%0A%0AI%27d%20love%20to%20hear%20more%20about%20how%20I%20can%20bring%20your%20technologies%20to%20the%20school%20where%20I%20teach.%0A%0AName%3A%0ASchool%3A%0ACountry%3A%0AThe%20technologies%20I%27m%20interested%20in%3A%0A%0AThanks%2C">Or use another email app</a>
+        <div class="row"><a class="btn btn-y" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=scotch%408200.org.il&amp;su=%E2%80%8EBringing%20SCoTCH%20technologies%20to%20my%20school%E2%80%8E&amp;body=%E2%80%8EHi%20SCoTCH%20team%2C%E2%80%8E%0A%0A%E2%80%8EI%27d%20love%20to%20hear%20more%20about%20how%20I%20can%20bring%20your%20technologies%20to%20the%20school%20where%20I%20teach.%E2%80%8E%0A%0A%E2%80%8EName%3A%E2%80%8E%0A%E2%80%8ESchool%3A%E2%80%8E%0A%E2%80%8ECountry%3A%E2%80%8E%0A%E2%80%8EThe%20technologies%20I%27m%20interested%20in%3A%E2%80%8E%0A%0A%E2%80%8EThanks%2C%E2%80%8E" target="_blank" rel="noopener">Email us via Gmail</a></div>
+        <a class="alt-mail" href="mailto:scotch@8200.org.il?subject=%E2%80%8EBringing%20SCoTCH%20technologies%20to%20my%20school%E2%80%8E&amp;body=%E2%80%8EHi%20SCoTCH%20team%2C%E2%80%8E%0A%0A%E2%80%8EI%27d%20love%20to%20hear%20more%20about%20how%20I%20can%20bring%20your%20technologies%20to%20the%20school%20where%20I%20teach.%E2%80%8E%0A%0A%E2%80%8EName%3A%E2%80%8E%0A%E2%80%8ESchool%3A%E2%80%8E%0A%E2%80%8ECountry%3A%E2%80%8E%0A%E2%80%8EThe%20technologies%20I%27m%20interested%20in%3A%E2%80%8E%0A%0A%E2%80%8EThanks%2C%E2%80%8E">Or use another email app</a>
         <small>Or find the SCoTCH team at Bett.</small>
       </div>
     </div>
@@ -457,9 +457,10 @@ function route(){
 window.addEventListener('hashchange',route);
 
 /* email links */
+function ltr(s){return s.split('\n').map(function(l){return l?'\u200e'+l+'\u200e':l}).join('\n')}
 function mailParts(v){
-  return {to:'scotch@8200.org.il',subject:'Bringing '+v.name+' to my school',
-    body:'Hi SCoTCH team,\n\nI\u2019d love to hear more about how I can bring '+v.name+' to the school where I teach.\n\nName:\nSchool:\nCountry:\n\nThanks,'};
+  return {to:'scotch@8200.org.il',subject:'\u200eBringing '+v.name+' to my school\u200e',
+    body:ltr('Hi SCoTCH team,\n\nI\u2019d love to hear more about how I can bring '+v.name+' to the school where I teach.\n\nName:\nSchool:\nCountry:\n\nThanks,')};
 }
 function mailFor(v){var m=mailParts(v);return 'mailto:'+m.to+'?subject='+encodeURIComponent(m.subject)+'&body='+encodeURIComponent(m.body);}
 function gmailFor(v){var m=mailParts(v);return 'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(m.to)+'&su='+encodeURIComponent(m.subject)+'&body='+encodeURIComponent(m.body);}
