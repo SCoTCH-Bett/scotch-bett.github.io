@@ -150,6 +150,7 @@ button.alt-mail{background:none;border:0;padding:0;font:inherit;font-size:.85rem
 .skills-head .lede{max-width:88ch}
 #technologies .sec-head{max-width:980px}
 .nowrap{white-space:nowrap}
+.vname{color:var(--yellow);padding:0 .15em}
 @media (max-width:600px){.sec-head h2{font-size:min(1.7rem,calc((100vw - 36px) / 14.8))}}
 .fw-row{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.4rem}
 .fw-row span{font-size:.75rem;font-weight:500;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:.2rem .55rem}
@@ -447,7 +448,7 @@ function renderVenture(v){
      '<div class="side-box"><span class="k">Founding team</span><ul class="team-list">'+v.team.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>'+
      '<div class="side-box"><span class="k">Interested for your school?</span><p>Talk to us and we’ll connect you with the team.</p><p class="mail" style="font-family:var(--display);font-weight:700;color:var(--ink);word-break:break-all;user-select:all">scotch@8200.org.il</p>'+
        '<div class="d-actions">'+mailButton(v)+
-       (v.site?'<a class="btn btn-o" href="'+v.site+'" target="_blank" rel="noopener">Visit '+esc(v.name)+' website ↗</a>':'')+'</div>'+
+       (v.site?'<a class="btn btn-o" href="'+v.site+'" target="_blank" rel="noopener">Visit <span class="vname">'+esc(v.name)+'</span> website ↗</a>':'')+'</div>'+
        mailAlt(v)+
        '</div>'+
    '</aside></div>'+
