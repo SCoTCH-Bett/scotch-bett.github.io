@@ -596,10 +596,20 @@ document.addEventListener('click',function(e){
   var el=document.getElementById('hmark'); if(!el) return;
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ctx=null;
-  function unlock(){try{if(!ctx){var A=window.AudioContext||window.webkitAudioContext;if(A)ctx=new A();}if(ctx&&ctx.state==='suspended')ctx.resume();}catch(e){}}
-  ['pointerdown','touchend','keydown'].forEach(function(ev){window.addEventListener(ev,unlock,{passive:true})});
+  var pending=false;
+  function unlock(){try{
+    if(!ctx){var A=window.AudioContext||window.webkitAudioContext;if(A)ctx=new A();}
+    if(!ctx) return;
+    if(ctx.state==='suspended')ctx.resume();
+    /* a silent sound inside the tap fully unlocks audio on iPhone */
+    var s=ctx.createBufferSource();s.buffer=ctx.createBuffer(1,1,22050);s.connect(ctx.destination);s.start(0);
+    if(pending&&ctx.state!=='closed'){pending=false;setTimeout(click,30);}
+  }catch(e){}}
+  ['pointerdown','pointerup','touchend','click','keydown'].forEach(function(ev){window.addEventListener(ev,unlock,{passive:true,capture:true})});
+  /* try to start audio right away; works where the browser already allows sound for this site */
+  try{var A0=window.AudioContext||window.webkitAudioContext;if(A0){ctx=new A0();if(ctx.state==='suspended'){ctx.resume().catch(function(){})}}}catch(e){}
   function click(){
-    if(!ctx||ctx.state!=='running') return;
+    if(!ctx||ctx.state!=='running'){pending=true;setTimeout(function(){pending=false},6000);return;}
     var t=ctx.currentTime,out=ctx.createGain();out.gain.value=.32;out.connect(ctx.destination);
     /* triangle-like ting: bright inharmonic partials with a long, soft ring */
     [[2350,1,2.2],[3790,.55,1.6],[5420,.32,1.2],[7210,.18,.8],[9050,.1,.5]].forEach(function(pp){
