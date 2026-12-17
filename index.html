@@ -176,10 +176,10 @@ button.alt-mail{background:none;border:0;padding:0;font:inherit;font-size:.85rem
 .hpatch{position:absolute;left:80.1%;top:17.9%;width:19.2%;height:53.7%;background:#110f27;pointer-events:none}
 .hlogo{position:absolute;left:80.4%;top:18.345%;width:18.6%;height:52.796%;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .hlogo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block;z-index:1}
-.hlogo .hb,.hlogo .ht{transition:transform 1.4s cubic-bezier(.65,0,.25,1),opacity .6s ease}
-.js-anim .hlogo .hb{transform:translateY(150px);opacity:0}
-.js-anim .hlogo .ht{transform:translateY(-150px);opacity:0}
-.js-anim .hlogo.lock .hb,.js-anim .hlogo.lock .ht{transform:none;opacity:1}
+.hlogo .hb,.hlogo .ht{transition:transform 1s cubic-bezier(.5,0,.25,1)}
+.js-anim .hlogo .hb{transform:translateY(45px)}
+.js-anim .hlogo .ht{transform:translateY(-45px)}
+.js-anim .hlogo.lock .hb,.js-anim .hlogo.lock .ht{transform:none}
 .hlogo.reset .hb,.hlogo.reset .ht{transition:none}
 .hlogo.snap svg{animation:hsnap .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes hsnap{0%{transform:scale(1)}35%{transform:scale(1.07)}100%{transform:scale(1)}}
@@ -187,7 +187,7 @@ button.alt-mail{background:none;border:0;padding:0;font:inherit;font-size:.85rem
 .hlogo.snap .hglow{animation:hglow 1.1s ease-out}
 @keyframes hglow{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.15)}}
 .hlogo:focus-visible{outline:2px solid var(--yellow);outline-offset:4px;border-radius:4px}
-@media (prefers-reduced-motion:reduce){.js-anim .hlogo .hb,.js-anim .hlogo .ht{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.js-anim .hlogo .hb,.js-anim .hlogo .ht{transform:none}}
 .skills-head h2{max-width:none}
 .skills-head .lede{max-width:88ch}
 #technologies .sec-head{max-width:980px}
@@ -620,13 +620,13 @@ document.addEventListener('click',function(e){
     el.getBoundingClientRect();getComputedStyle(el.querySelector('.hb')).transform;
     requestAnimationFrame(function(){requestAnimationFrame(function(){
       el.classList.remove('reset');el.classList.add('lock');
-      timer=setTimeout(function(){el.classList.add('snap');click();},1450);
+      timer=setTimeout(function(){el.classList.add('snap');click();},950);
     });});
   }
   el.addEventListener('click',function(){unlock();play(true)});
   if(!('IntersectionObserver' in window)){el.classList.add('lock');return;}
   function start(){
-    var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();setTimeout(function(){play(false)},1300);}},{threshold:.5});
+    var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();setTimeout(function(){play(false)},200);}},{threshold:.5});
     io.observe(el);
   }
   var root=document.documentElement;
