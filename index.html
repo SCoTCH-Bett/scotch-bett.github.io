@@ -189,7 +189,7 @@ button.alt-mail{background:none;border:0;padding:0;font:inherit;font-size:.85rem
 .hmark.snap .hhint{opacity:.8}
 .hmark.lock:not(.snap) .hhint{transition:none}
 .hmark:hover .hhint{color:var(--ink)}
-@media (max-width:820px){.skills-grid{grid-template-columns:1fr}.hmark{order:-1;justify-self:center}.hmark svg{width:120px}.hmark .hb{transform:translateY(110px)}.hmark .ht{transform:translateY(-110px)}}
+@media (max-width:820px){.skills-grid{grid-template-columns:1fr;gap:2.5rem}.hmark{justify-self:center}.hmark svg{width:120px}.hmark .hb{transform:translateY(110px)}.hmark .ht{transform:translateY(-110px)}}
 @media (prefers-reduced-motion:reduce){.hmark .hb,.hmark .ht{transform:none}}
 .skills-head h2{max-width:none}
 .skills-head .lede{max-width:88ch}
@@ -340,10 +340,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
         </div>
         <button type="button" class="hmark" id="hmark" aria-label="Replay the connection animation">
           <span class="hglow" aria-hidden="true"></span>
-          <svg viewBox="0 0 186 236" aria-hidden="true" focusable="false">
-            <g class="hb"><rect x="0" y="0" width="49" height="141" fill="#1a6eb7"/><rect x="137" y="0" width="49" height="141" fill="#1a6eb7"/><rect x="0" y="115" width="186" height="26" fill="#1a6eb7"/></g>
-            <g class="ht"><rect x="0" y="87" width="49" height="149" fill="#11b9c1"/><rect x="137" y="87" width="49" height="149" fill="#11b9c1"/><rect x="0" y="87" width="186" height="28" fill="#11b9c1"/></g>
-            <g class="hb"><rect x="137" y="0" width="49" height="141" fill="#1a6eb7"/></g>
+          <svg viewBox="0 0 186 236" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+            <g class="hb"><path fill="#1a6eb7" d="M0 0H49V115H137V0H186V141H0Z"/></g>
+            <g class="ht"><path fill="#11b9c1" d="M0 87H186V236H137V115H49V236H0Z"/></g>
+            <g class="hb"><path fill="#1a6eb7" d="M137 0H186V141H137Z"/></g>
           </svg>
         </button>
       </div>
